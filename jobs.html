@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs &amp; Openings — Zeebrev Solution Pvt Ltd</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo-ring"><span class="nav-logo-dot"></span></span>
+        <span>Zeebrev</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="jobs.html" class="active">Jobs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="index.html" class="nav-cta">Candidate Login →</a>
+        <button class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-eyebrow">VERIFIED OPENINGS</div>
+    <h1 class="page-title">Find Your Next <span class="shiny-text">Opportunity.</span></h1>
+    <p class="page-subtitle">Browse active full-time, work-from-home, internship, and international roles across Gujarat and beyond.</p>
+  </section>
+
+  <main class="page-wrap">
+    <div class="search-bar">
+      <input id="jobSearch" type="text" placeholder="Search role, skill, or city (e.g. Accountant, Sales, Remote)...">
+      <select id="jobCategory">
+        <option value="all">All Categories</option>
+        <option value="full-time">Full Time</option>
+        <option value="wfh">Work From Home</option>
+        <option value="internship">Internship</option>
+        <option value="abroad">Abroad</option>
+      </select>
+      <select id="jobCity">
+        <option value="all">All Locations</option>
+        <option value="ahmedabad">Ahmedabad</option>
+        <option value="surat">Surat</option>
+        <option value="vadodara">Vadodara</option>
+        <option value="remote">Remote</option>
+        <option value="dubai">Dubai / Gulf</option>
+      </select>
+      <a href="index.html" class="btn-pill btn-pill-primary">Post a Job</a>
+    </div>
+
+    <p id="jobCount" style="font-size:13px;color:var(--accent);font-weight:600;margin-bottom:18px">6 open positions found</p>
+
+    <div class="grid-3">
+      <div class="glass-card job-card job-item" data-title="Senior Accountant Tally GST" data-category="full-time" data-city="ahmedabad">
+        <div>
+          <h3>Senior Accountant (Tally &amp; GST)</h3>
+          <div class="job-meta">
+            <span class="job-tag">Full Time</span>
+            <span class="job-tag">Ahmedabad</span>
+            <span class="job-tag">₹22,000 – ₹32,000/mo</span>
+          </div>
+          <p>Manage daily vouchers, GST returns, reconciliation, and payroll for a manufacturing client in Naroda / Maninagar.</p>
+        </div>
+        <a href="index.html" class="btn-pill" style="margin-top:12px">Apply via Portal →</a>
+      </div>
+
+      <div class="glass-card job-card job-item" data-title="Work From Home Data & CRM Executive" data-category="wfh" data-city="remote">
+        <div>
+          <h3>WFH Data &amp; CRM Executive</h3>
+          <div class="job-meta">
+            <span class="job-tag">Work From Home</span>
+            <span class="job-tag">Remote</span>
+            <span class="job-tag">₹12,000 – ₹18,000/mo</span>
+          </div>
+          <p>Flexible home-based role involving lead verification, spreadsheet updates, and client follow-up coordination.</p>
+        </div>
+        <a href="index.html" class="btn-pill" style="margin-top:12px">Apply via Portal →</a>
+      </div>
+
+      <div class="glass-card job-card job-item" data-title="Business Development Executive B2B Sales" data-category="full-time" data-city="surat">
+        <div>
+          <h3>Business Development Executive</h3>
+          <div class="job-meta">
+            <span class="job-tag">Full Time</span>
+            <span class="job-tag">Surat</span>
+            <span class="job-tag">₹20,000 + Incentives</span>
+          </div>
+          <p>Onboard SME clients, conduct product demos, and manage territory relationships in Surat &amp; South Gujarat.</p>
+        </div>
+        <a href="index.html" class="btn-pill" style="margin-top:12px">Apply via Portal →</a>
+      </div>
+
+      <div class="glass-card job-card job-item" data-title="Digital Marketing & Social Media Intern" data-category="internship" data-city="ahmedabad">
+        <div>
+          <h3>Digital Marketing Intern (3 Months)</h3>
+          <div class="job-meta">
+            <span class="job-tag">Internship</span>
+            <span class="job-tag">Ahmedabad</span>
+            <span class="job-tag">Certificate + Stipend</span>
+          </div>
+          <p>Hands-on experience with Meta Ads, SEO, Canva creatives, and live client campaigns with a verified certificate.</p>
+        </div>
+        <a href="index.html" class="btn-pill" style="margin-top:12px">Apply via Portal →</a>
+      </div>
+
+      <div class="glass-card job-card job-item" data-title="Warehouse & Logistics Supervisor Gulf" data-category="abroad" data-city="dubai">
+        <div>
+          <h3>Warehouse &amp; Logistics Supervisor</h3>
+          <div class="job-meta">
+            <span class="job-tag">Abroad</span>
+            <span class="job-tag">Dubai / Gulf</span>
+            <span class="job-tag">AED 3,200 + Accomm.</span>
+          </div>
+          <p>Oversee inventory dispatch and warehouse staff. Valid passport required; full visa processing via Zeebrev Abroad Desk.</p>
+        </div>
+        <a href="index.html" class="btn-pill" style="margin-top:12px">Apply via Portal →</a>
+      </div>
+
+      <div class="glass-card job-card job-item" data-title="HR Recruiter Talent Acquisition" data-category="full-time" data-city="vadodara">
+        <div>
+          <h3>HR Recruiter / Talent Acquisition</h3>
+          <div class="job-meta">
+            <span class="job-tag">Full Time</span>
+            <span class="job-tag">Vadodara</span>
+            <span class="job-tag">₹18,000 – ₹26,000/mo</span>
+          </div>
+          <p>Screen candidates, schedule interviews, and coordinate onboarding for technical and non-technical roles.</p>
+        </div>
+        <a href="index.html" class="btn-pill" style="margin-top:12px">Apply via Portal →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html">Home</a> •
+      <a href="about.html">About</a> •
+      <a href="services.html">Services</a> •
+      <a href="jobs.html">Jobs</a> •
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top:10px">© <span id="yearNow"></span> Zeebrev Solution Pvt Ltd. Ahmedabad, Gujarat.</p>
+  </footer>
+
+  <script src="pages.js"></script>
+</body>
+</html>

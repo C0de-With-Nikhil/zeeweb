@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Zeebrev Solution Pvt Ltd</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo-ring"><span class="nav-logo-dot"></span></span>
+        <span>Zeebrev</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="index.html" class="nav-cta">Portal Login →</a>
+        <button class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-eyebrow">24/7 SUPPORT DESK</div>
+    <h1 class="page-title">Get In <span class="shiny-text">Touch.</span></h1>
+    <p class="page-subtitle">Have a question about job applications, hiring plans, franchise territories, or bulk recruitment? Reach out directly.</p>
+  </section>
+
+  <main class="page-wrap">
+    <div class="grid-2" style="margin-bottom:56px">
+      <div class="glass-card">
+        <h3 style="margin-bottom:18px">Send Us a Message</h3>
+        <form id="contactForm">
+          <div class="form-field">
+            <label>Full Name *</label>
+            <input id="cName" type="text" placeholder="Your full name" required>
+          </div>
+          <div class="form-field">
+            <label>Mobile Number *</label>
+            <input id="cMobile" type="tel" maxlength="10" placeholder="10-digit mobile number" required>
+          </div>
+          <div class="form-field">
+            <label>Inquiry Type</label>
+            <select id="cTopic">
+              <option>Candidate / Job Assistance</option>
+              <option>Company Hiring / HR Plans</option>
+              <option>Zeebrev Franchise Inquiry</option>
+              <option>Placement Agency Partnership</option>
+              <option>Training / Internship / Abroad Visa</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Message *</label>
+            <textarea id="cMessage" rows="4" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+          <button type="submit" class="btn-pill btn-pill-primary" style="width:100%">Send via WhatsApp Desk →</button>
+          <div id="contactStatus" class="form-status"></div>
+        </form>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="glass-card">
+          <div class="card-icon">🏢</div>
+          <h3>Head Office</h3>
+          <p>Zeebrev Solution Pvt Ltd<br>Maninagar, Ahmedabad, Gujarat, India</p>
+        </div>
+        <div class="glass-card">
+          <div class="card-icon">💬</div>
+          <h3>WhatsApp &amp; Phone Support</h3>
+          <p style="margin-bottom:12px">+91 84965 55787 (Mon–Sat, 9:30 AM – 7:00 PM IST)</p>
+          <a href="https://wa.me/918496555787" target="_blank" class="btn-pill">Chat on WhatsApp →</a>
+        </div>
+        <div class="glass-card">
+          <div class="card-icon">📧</div>
+          <h3>Official Email</h3>
+          <p>info@zeebrev.com</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size:24px;margin-bottom:20px;letter-spacing:-0.02em">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button class="faq-q"><span>Is candidate registration free on Zeebrev Portal?</span><span class="faq-plus">+</span></button>
+      <div class="faq-a">Yes, creating a Candidate account and applying for standard job matching is completely free, and new candidates also receive welcome wallet coins.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span>How quickly are paid plans or subscriptions activated?</span><span class="faq-plus">+</span></button>
+      <div class="faq-a">Once you upload your UPI payment screenshot and UTR reference in the portal, our admin team verifies and activates your plan promptly.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span>How can I start a Zeebrev Franchise in my city?</span><span class="faq-plus">+</span></button>
+      <div class="faq-a">Register through the Franchise / New Startup portal on the home page, select your preferred territory, and review our available territory plans.</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html">Home</a> •
+      <a href="about.html">About</a> •
+      <a href="services.html">Services</a> •
+      <a href="jobs.html">Jobs</a> •
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top:10px">© <span id="yearNow"></span> Zeebrev Solution Pvt Ltd. Ahmedabad, Gujarat.</p>
+  </footer>
+
+  <script src="pages.js"></script>
+</body>
+</html>

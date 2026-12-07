@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Zeebrev Solution Pvt Ltd</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo-ring"><span class="nav-logo-dot"></span></span>
+        <span>Zeebrev</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="index.html" class="nav-cta">Portal Login →</a>
+        <button class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-eyebrow">COMPLETE ECOSYSTEM</div>
+    <h1 class="page-title">Solutions Built For <span class="shiny-text">Every Stage.</span></h1>
+    <p class="page-subtitle">Explore our specialized services for Job Seekers, Employers, Franchise Entrepreneurs, and Placement Agencies.</p>
+  </section>
+
+  <main class="page-wrap">
+    <div class="pill-tabs">
+      <button class="pill-tab active" data-service-filter="all">All Services</button>
+      <button class="pill-tab" data-service-filter="candidate">For Candidates</button>
+      <button class="pill-tab" data-service-filter="client">For Companies</button>
+      <button class="pill-tab" data-service-filter="partner">Franchise &amp; Agencies</button>
+    </div>
+
+    <div class="grid-3">
+      <div class="glass-card" data-service-group="candidate">
+        <div class="card-icon">💼</div>
+        <h3>Job Placement Assistance</h3>
+        <p>Free job matching across IT, Accounts, Sales, Operations, Retail, and Manufacturing with direct HR interview scheduling.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="candidate">
+        <div class="card-icon">🏠</div>
+        <h3>Work From Home Roles</h3>
+        <p>Verified remote and task-based earning opportunities with digital joining letters and weekly performance tracking.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="candidate">
+        <div class="card-icon">📚</div>
+        <h3>Training &amp; Internships</h3>
+        <p>Industry-focused courses and 1 to 6-month project internships with verified completion certificates and skill assessments.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="candidate">
+        <div class="card-icon">✈️</div>
+        <h3>Abroad Visa &amp; Work Permit</h3>
+        <p>End-to-end documentation, employer tie-ups, and live visa stage tracking for Gulf and European job opportunities.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="client">
+        <div class="card-icon">👥</div>
+        <h3>Staff Hiring &amp; Resume Access</h3>
+        <p>Access pre-screened candidates, video introductions, and instant candidate alerts tailored to your city and industry.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="client">
+        <div class="card-icon">🎨</div>
+        <h3>Business Branding &amp; Marketing</h3>
+        <p>Social media management, SEO, brand identity, and lead generation campaigns designed for growing Indian businesses.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="client">
+        <div class="card-icon">💰</div>
+        <h3>Unsecured Business Loans</h3>
+        <p>Fast working-capital and expansion loan assistance with stage-by-stage approval tracking directly in your Client Portal.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="partner">
+        <div class="card-icon">🚀</div>
+        <h3>Zeebrev Franchise Program</h3>
+        <p>Launch your own recruitment &amp; business services branch with territory rights, marketing kits, training, and recurring commissions.</p>
+      </div>
+
+      <div class="glass-card" data-service-group="partner">
+        <div class="card-icon">📦</div>
+        <h3>Bulk Hiring for Agencies</h3>
+        <p>Dedicated B2B partnership for placement consultancies handling 10 to 100+ candidate requirements with priority SLA.</p>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h2>Need a custom plan for your team?</h2>
+      <p>Log into the portal or talk directly with our Ahmedabad advisory desk.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="index.html" class="btn-pill btn-pill-primary">Go to Portal →</a>
+        <a href="contact.html" class="btn-pill">Contact Support</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html">Home</a> •
+      <a href="about.html">About</a> •
+      <a href="services.html">Services</a> •
+      <a href="jobs.html">Jobs</a> •
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top:10px">© <span id="yearNow"></span> Zeebrev Solution Pvt Ltd. Ahmedabad, Gujarat.</p>
+  </footer>
+
+  <script src="pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Zeebrev Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Topbar (Shown on Auth & Dashboard screens) -->
+  <div class="topbar" id="topbar" style="display:none">
+    <div class="topbar-inner">
+      <div class="brand" onclick="handleBrandClick()">
+        <div class="brand-logo">
+          <span class="brand-logo-dot"></span>
+        </div>
+        <div>
+          <div class="brand-title" id="topTitle">Zeebrev</div>
+          <div class="brand-sub">Zeebrev Solution Pvt Ltd</div>
+        </div>
+      </div>
+
+      <div class="top-actions pill-nav">
+        <button class="theme-btn" onclick="toggleDarkMode()" id="themeBtn" title="Toggle Theme">☀️</button>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
+        <button class="help-btn" onclick="openHelp()" title="Help">❓ Help</button>
+        <button class="back-btn" onclick="goBack()" id="backBtn" title="Go Back">← Back</button>
+        <button class="back-btn" onclick="goHome()">🏠 Home <span class="nav-arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Action Buttons -->
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+  <button class="help-fab" id="helpFab" onclick="openHelp()">❓</button>
+
+  <!-- Chatbot Window -->
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-head">
+      <div>
+        <h4>Zeebrev Assistant</h4>
+        <p style="font-size:11px;opacity:.85">🟢 Online - 24/7</p>
+      </div>
+      <button onclick="toggleChat()" class="chat-close-btn">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">
+        <div class="chat-bubble">Namaste! 👋 Main Zeebrev Assistant hu.<br><br>Kaise madad karu aapki?</div>
+      </div>
+      <div class="chat-quick">
+        <button onclick="quickChat('Job apply')">💼 Job apply</button>
+        <button onclick="quickChat('Hiring')">👥 Hiring</button>
+        <button onclick="quickChat('Training')">📚 Training</button>
+        <button onclick="quickChat('Fees')">💰 Fees</button>
+        <button onclick="quickChat('Contact')">📞 Contact</button>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Type message..." onkeypress="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">📤</button>
+    </div>
+  </div>
+
+  <input type="file" id="globalPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event)">
+
+  <!-- Full-Screen Hero Home Screen -->
+  <div id="homeScreen" class="home">
+    <video class="hero-video" autoplay loop muted playsinline>
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <!-- Hero Top Header -->
+    <header class="hero-header">
+      <div class="hero-header-inner">
+        <div class="hero-brand" onclick="handleLogoClick()" title="Zeebrev">
+          <div class="home-logo-circle">
+            <span class="logo-inner-circle"></span>
+          </div>
+          <span class="hero-brand-text">Zeebrev</span>
+        </div>
+
+        <nav class="hero-nav-pills" aria-label="Quick navigation">
+          <a href="about.html" class="hero-pill">About</a>
+          <a href="services.html" class="hero-pill">Services</a>
+          <a href="jobs.html" class="hero-pill">Jobs</a>
+          <a href="contact.html" class="hero-pill">Contact</a>
+        </nav>
+        
+        <div class="hero-pill-bar">
+          <span class="hero-pill-item">Zeebrev Solution Pvt Ltd</span>
+          <span class="hero-pill-divider">•</span>
+          <span class="hero-pill-item">Ahmedabad, Gujarat</span>
+          <button type="button" class="hero-pill-action" onclick="openHelp()">Support <span class="btn-arrow">→</span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Center & Portal Cards -->
+    <div class="hero-content">
+      <div class="hero-top-meta">
+        <p class="hero-meta-left">Empowering Careers &amp; Businesses across Candidate Hiring, Work From Home, Training, Abroad Visa &amp; Enterprise Recruitment.</p>
+        <p class="hero-meta-right">Zeebrev Solution Pvt Ltd</p>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-eyebrow">ZEEBREV SOLUTION PVT LTD</div>
+        <h1 class="hero-title">
+          <span class="hero-title-white">Zeebrev</span>
+          <span class="shiny-text">Solution.</span>
+        </h1>
+        <p class="hero-subtitle">Empowering Careers &amp; Businesses</p>
+      </div>
+
+      <div class="home-cards" id="homeCards">
+        <button class="home-card-item group" onclick="showScreen('candidateAuth')">
+          <div class="home-icon c">👤</div>
+          <div class="home-info">
+            <h3>Candidate - Job Seekers</h3>
+            <p>Job • Work From Home • Training • Abroad</p>
+          </div>
+          <span class="card-cta-arrow">→</span>
+        </button>
+
+        <button class="home-card-item group" onclick="showScreen('clientAuth')">
+          <div class="home-icon cl">🏢</div>
+          <div class="home-info">
+            <h3>Client - Company Owner / HR</h3>
+            <p>Hiring • Branding • Resume Access</p>
+          </div>
+          <span class="card-cta-arrow">→</span>
+        </button>
+
+        <button class="home-card-item group" onclick="showScreen('franchAuth')">
+          <div class="home-icon f">🚀</div>
+          <div class="home-info">
+            <h3>Franchise / New Startup</h3>
+            <p>Business • Revenue • Territory</p>
+          </div>
+          <span class="card-cta-arrow">→</span>
+        </button>
+
+        <button class="home-card-item group" onclick="showScreen('agencyAuth')">
+          <div class="home-icon ag">💼</div>
+          <div class="home-info">
+            <h3>Placement Agency / Consultancy</h3>
+            <p>Bulk Hiring • Partnership</p>
+          </div>
+          <span class="card-cta-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Container -->
+  <div class="container" id="mainContainer" style="display:none">
+
+    <!-- CANDIDATE AUTH -->
+    <div id="candidateAuth" style="display:none">
+      <div class="auth-card">
+        <h2>Welcome Candidate</h2>
+        <p>Login or register to apply</p>
+        <div class="tab-switch">
+          <button id="cTabLogin" class="active" onclick="cSwitch('login')">Login</button>
+          <button id="cTabReg" onclick="cSwitch('register')">Register</button>
+        </div>
+        <div id="cLoginForm">
+          <div class="form-group"><label>Mobile Number</label><input id="cLoginMobile" type="tel" maxlength="10" placeholder="10-digit mobile"></div>
+          <div class="form-group"><label>Password</label><input id="cLoginPassword" type="password"></div>
+          <button class="btn btn-primary" onclick="cDoLogin()">Login <span class="btn-arrow">→</span></button>
+          <div style="text-align:center;margin-top:12px">
+            <span class="link-hint" onclick="openForgotPassword('Candidate')">🔑 Forgot Password?</span>
+          </div>
+          <div id="cLoginMsg" class="message"></div>
+        </div>
+        <div id="cRegForm" style="display:none">
+          <div class="form-group"><label>Full Name *</label><input id="cRegName" type="text"></div>
+          <div class="form-group"><label>Mobile *</label><input id="cRegMobile" type="tel" maxlength="10"></div>
+          <div class="form-group"><label>Email *</label><input id="cRegEmail" type="email" placeholder="For email verification"></div>
+          <div class="form-group"><label>Password * (min 6)</label><input id="cRegPassword" type="password"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Gender</label><select id="cRegGender"></select></div>
+            <div class="form-group"><label>Date of Birth</label><input id="cRegDOB" type="date"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>State</label><select id="cRegState" onchange="loadRegCities()"></select></div>
+            <div class="form-group"><label>City</label><select id="cRegCity" onchange="loadRegAreas()"></select></div>
+          </div>
+          <div class="form-group"><label>Area</label><select id="cRegArea"></select></div>
+          <div class="form-group"><label>Referral Code (optional)</label><input id="cRegReferral" type="text" placeholder="e.g. RAK1234"></div>
+          <div class="form-group"><label>Resume Link (optional - Google Drive)</label><input id="cRegResumeUrl" type="url" placeholder="https://drive.google.com/..."></div>
+          <div class="captcha-box">
+            <div class="captcha-question" id="cRegCaptchaQ">Loading...</div>
+            <input id="cRegCaptchaA" type="text" placeholder="Answer" style="max-width:100px">
+            <button type="button" onclick="refreshCaptcha('c')" class="captcha-refresh-btn">🔄</button>
+          </div>
+          <button class="btn btn-success" onclick="cDoRegister()">Create Account <span class="btn-arrow">→</span></button>
+          <div id="cRegMsg" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANDIDATE DASHBOARD -->
+    <div id="candidateDash" style="display:none">
+      <div class="welcome-box">
+        <div class="avatar" id="cAvatar" onclick="openPhotoUpload('Candidate')">👤</div>
+        <div style="flex:1">
+          <h2 id="cWelcome">Welcome!</h2>
+          <p>Choose a service below.</p>
+        </div>
+        <div class="coins-mini" id="cCoinsMini">🪙 0</div>
+      </div>
+      <div id="cEmailVerifyBanner" style="margin-bottom:15px"></div>
+      <div id="cAnnounceBox" style="margin-bottom:15px"></div>
+      <div id="cNotifBox" style="margin-bottom:15px"></div>
+
+      <div class="section-title">Our Services <span class="toggle-icon" onclick="toggleSection('cServices', event)">▼</span></div>
+      <div class="segment-grid" id="cServices">
+        <div class="segment-card" onclick="cOpenJobApply()"><div class="segment-icon">💼</div><h3>Job</h3><p>Free job assistance with matching</p></div>
+        <div class="segment-card" onclick="cOpenWFH()"><div class="segment-icon">🏠</div><h3>Work From Home</h3><p>Ghar baithe kamao</p></div>
+        <div class="segment-card" onclick="cOpenTraining()"><div class="segment-icon">📚</div><h3>Training Courses</h3><p>Learn + Certificate</p></div>
+        <div class="segment-card" onclick="cOpenInternship()"><div class="segment-icon">🎓</div><h3>Internship</h3><p>1/2/3/6 Month</p></div>
+        <div class="segment-card" onclick="cOpenAbroad()"><div class="segment-icon">✈️</div><h3>Abroad Visa</h3><p>Gulf/Europe jobs</p></div>
+        <div class="segment-card" onclick="cOpenSkillTest()"><div class="segment-icon">📊</div><h3>Skill Test</h3><p>Test &amp; earn coins</p></div>
+        <div class="segment-card" onclick="cOpenCompanyRequest()"><div class="segment-icon">📝</div><h3>Company Request</h3><p>Specific company chahiye?</p></div>
+      </div>
+
+      <div class="section-title">Quick Actions <span class="toggle-icon" onclick="toggleSection('cQuickActions', event)">▼</span></div>
+      <div id="cQuickActions" class="quick-actions-grid">
+        <button class="btn btn-gold btn-sm" onclick="cOpenWallet()">💰 My Wallet</button>
+        <button class="btn btn-warning btn-sm" onclick="cOpenPremium()">⭐ Go Premium</button>
+        <button class="btn btn-primary btn-sm" onclick="cOpenJobAlerts()">🔔 Job Alerts</button>
+        <button class="btn btn-purple btn-sm" onclick="cOpenVideoUpload()">🎥 Video</button>
+        <button class="btn btn-success btn-sm" onclick="cOpenMyCourses()">🎯 My Courses</button>
+        <button class="btn btn-orange btn-sm" onclick="cOpenReferral()">🎁 Referral</button>
+        <button class="btn btn-primary btn-sm" onclick="cOpenCalendar()">📅 Calendar</button>
+        <button class="btn btn-cyan btn-sm" onclick="cOpenSavedJobs()">🔖 Saved Jobs</button>
+        <button class="btn btn-purple btn-sm" onclick="cOpenMyInternships()">🎓 My Internships</button>
+        <button class="btn btn-success btn-sm" onclick="cOpenMySkillResults()">📊 Test Results</button>
+        <button class="btn btn-purple btn-sm" onclick="openTraining('Candidate')">📖 My Guide</button>
+        <button class="btn btn-cyan btn-sm" onclick="downloadMyData('Candidate')">📥 Download My Data</button>
+      </div>
+
+      <div class="section-title">My Applications <span class="toggle-icon" onclick="toggleSection('cMyApps', event)">▼</span></div>
+      <div id="cMyApps" class="apps-list"><div class="loading">Loading...</div></div>
+      <div style="text-align:center;margin-top:20px"><button class="btn btn-secondary" style="max-width:200px" onclick="cLogout()">Logout</button></div>
+    </div>
+
+    <!-- CLIENT AUTH -->
+    <div id="clientAuth" style="display:none">
+      <div class="auth-card">
+        <h2>Welcome Business Partner</h2>
+        <p>Login or register your company</p>
+        <div class="tab-switch">
+          <button id="clTabLogin" class="active" onclick="clSwitch('login')">Login</button>
+          <button id="clTabReg" onclick="clSwitch('register')">Register</button>
+        </div>
+        <div id="clLoginForm">
+          <div class="form-group"><label>Mobile</label><input id="clLoginMobile" type="tel" maxlength="10"></div>
+          <div class="form-group"><label>Password</label><input id="clLoginPassword" type="password"></div>
+          <button class="btn btn-orange" onclick="clDoLogin()">Login <span class="btn-arrow">→</span></button>
+          <div style="text-align:center;margin-top:12px">
+            <span class="link-hint" onclick="openForgotPassword('Client')">🔑 Forgot Password?</span>
+          </div>
+          <div id="clLoginMsg" class="message"></div>
+        </div>
+        <div id="clRegForm" style="display:none">
+          <div class="form-group"><label>Company Name *</label><input id="clRegCompany" type="text"></div>
+          <div class="form-group"><label>Contact Person *</label><input id="clRegContact" type="text"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Mobile *</label><input id="clRegMobile" type="tel" maxlength="10"></div>
+            <div class="form-group"><label>Email *</label><input id="clRegEmail" type="email" placeholder="For email verification"></div>
+          </div>
+          <div class="form-group"><label>Password * (min 6)</label><input id="clRegPassword" type="password"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Company Type</label><select id="clRegCompanyType"></select></div>
+            <div class="form-group"><label>Industry</label><select id="clRegIndustry"></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>State</label><select id="clRegState" onchange="loadClRegCities()"></select></div>
+            <div class="form-group"><label>City</label><select id="clRegCity"></select></div>
+          </div>
+          <div class="form-group"><label>GST (optional)</label><input id="clRegGST" type="text"></div>
+          <div class="captcha-box">
+            <div class="captcha-question" id="clRegCaptchaQ">Loading...</div>
+            <input id="clRegCaptchaA" type="text" placeholder="Answer" style="max-width:100px">
+            <button type="button" onclick="refreshCaptcha('cl')" class="captcha-refresh-btn">🔄</button>
+          </div>
+          <button class="btn btn-success" onclick="clDoRegister()">Create Account <span class="btn-arrow">→</span></button>
+          <div id="clRegMsg" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENT DASHBOARD -->
+    <div id="clientDash" style="display:none">
+      <div class="welcome-box">
+        <div class="avatar" id="clAvatar" onclick="openPhotoUpload('Client')">🏢</div>
+        <div style="flex:1">
+          <h2 id="clWelcome">Welcome!</h2>
+          <p>Choose a service below.</p>
+        </div>
+        <div class="coins-mini" id="clCoinsMini">🪙 0</div>
+      </div>
+      <div id="clEmailVerifyBanner" style="margin-bottom:15px"></div>
+      <div id="clAnnounceBox" style="margin-bottom:15px"></div>
+      <div id="clNotifBox" style="margin-bottom:15px"></div>
+
+      <div class="section-title">Our Services <span class="toggle-icon" onclick="toggleSection('clServices', event)">▼</span></div>
+      <div class="segment-grid" id="clServices">
+        <div class="segment-card" onclick="clOpenApply('Staff Hiring')"><div class="segment-icon">👥</div><h3>Staff Hiring</h3><p>Verified candidates</p></div>
+        <div class="segment-card" onclick="clOpenBranding()"><div class="segment-icon">🎨</div><h3>Branding</h3><p>Social media, SEO</p></div>
+        <div class="segment-card" onclick="clOpenBusinessLoan()"><div class="segment-icon">💰</div><h3>Business Loan</h3><p>Unsecured loans</p></div>
+        <div class="segment-card" onclick="clOpenFranchiseApply()"><div class="segment-icon">🚀</div><h3>Zeebrev Franchise</h3><p>Own business</p></div>
+      </div>
+
+      <div class="section-title">Quick Actions <span class="toggle-icon" onclick="toggleSection('clQuickActions', event)">▼</span></div>
+      <div id="clQuickActions" class="quick-actions-grid">
+        <button class="btn btn-gold btn-sm" onclick="clOpenWallet()">💰 My Wallet</button>
+        <button class="btn btn-warning btn-sm" onclick="clOpenPremium()">⭐ Go Premium</button>
+        <button class="btn btn-primary btn-sm" onclick="clOpenResumeAccess()">📄 Resume Access</button>
+        <button class="btn btn-success btn-sm" onclick="clOpenCandidateAlerts()">🔔 Candidate Alerts</button>
+        <button class="btn btn-purple btn-sm" onclick="clOpenSubscription()">💳 Subscription</button>
+        <button class="btn btn-primary btn-sm" onclick="clOpenCalendar()">📅 Calendar</button>
+        <button class="btn btn-cyan btn-sm" onclick="clOpenAlertTriggers()">⚡ Alert Matches</button>
+        <button class="btn btn-purple btn-sm" onclick="openTraining('Client')">📖 My Guide</button>
+        <button class="btn btn-cyan btn-sm" onclick="downloadMyData('Client')">📥 Download My Data</button>
+      </div>
+
+      <div class="section-title">My Applications <span class="toggle-icon" onclick="toggleSection('clMyApps', event)">▼</span></div>
+      <div id="clMyApps" class="apps-list"><div class="loading">Loading...</div></div>
+      <div style="text-align:center;margin-top:20px"><button class="btn btn-secondary" style="max-width:200px" onclick="clLogout()">Logout</button></div>
+    </div>
+
+    <!-- FRANCHISE AUTH -->
+    <div id="franchAuth" style="display:none">
+      <div class="auth-card">
+        <h2>Franchise Partner</h2>
+        <p>Login or register to explore</p>
+        <div class="tab-switch">
+          <button id="fTabLogin" class="active" onclick="fSwitch('login')">Login</button>
+          <button id="fTabReg" onclick="fSwitch('register')">Register</button>
+        </div>
+        <div id="fLoginForm">
+          <div class="form-group"><label>Mobile</label><input id="fLoginMobile" type="tel" maxlength="10"></div>
+          <div class="form-group"><label>Password</label><input id="fLoginPassword" type="password"></div>
+          <button class="btn btn-purple" onclick="fDoLogin()">Login <span class="btn-arrow">→</span></button>
+          <div id="fLoginMsg" class="message"></div>
+        </div>
+        <div id="fRegForm" style="display:none">
+          <div class="form-group"><label>Full Name *</label><input id="fRegName" type="text"></div>
+          <div class="form-group"><label>Mobile *</label><input id="fRegMobile" type="tel" maxlength="10"></div>
+          <div class="form-group"><label>Email *</label><input id="fRegEmail" type="email"></div>
+          <div class="form-group"><label>Password * (min 6)</label><input id="fRegPassword" type="password"></div>
+          <div class="form-group"><label>City</label><input id="fRegCity" type="text"></div>
+          <div class="form-group"><label>Territory Interest</label><input id="fRegTerritory" type="text" placeholder="e.g. Ahmedabad City"></div>
+          <div class="captcha-box">
+            <div class="captcha-question" id="fRegCaptchaQ">Loading...</div>
+            <input id="fRegCaptchaA" type="text" placeholder="Answer" style="max-width:100px">
+            <button type="button" onclick="refreshCaptcha('f')" class="captcha-refresh-btn">🔄</button>
+          </div>
+          <button class="btn btn-success" onclick="fDoRegister()">Create Franchise Account <span class="btn-arrow">→</span></button>
+          <div id="fRegMsg" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRANCHISE DASHBOARD -->
+    <div id="franchDash" style="display:none">
+      <div class="welcome-box">
+        <div class="avatar" id="fAvatar" onclick="openPhotoUpload('Franchise')">🚀</div>
+        <div style="flex:1">
+          <h2 id="fWelcome">Welcome!</h2>
+          <p>Franchise Business Dashboard</p>
+        </div>
+        <div class="coins-mini" id="fCoinsMini">🪙 100</div>
+      </div>
+      <div id="fEmailVerifyBanner" style="margin-bottom:15px"></div>
+      <div id="fAnnounceBox" style="margin-bottom:15px"></div>
+
+      <div class="section-title">Our Services <span class="toggle-icon" onclick="toggleSection('fServices', event)">▼</span></div>
+      <div class="segment-grid" id="fServices">
+        <div class="segment-card" onclick="fOpenPlans()"><div class="segment-icon">💎</div><h3>Franchise Plans</h3><p>Choose your territory plan</p></div>
+        <div class="segment-card" onclick="fOpenSubFranchises()"><div class="segment-icon">🌐</div><h3>Sub-Franchises</h3><p>Manage your network</p></div>
+        <div class="segment-card" onclick="fOpenTerritories()"><div class="segment-icon">🗺️</div><h3>Territories</h3><p>Your areas</p></div>
+        <div class="segment-card" onclick="fOpenCommissions()"><div class="segment-icon">💵</div><h3>Commissions</h3><p>Your earnings</p></div>
+      </div>
+
+      <div class="section-title">Quick Actions <span class="toggle-icon" onclick="toggleSection('fQuickActions', event)">▼</span></div>
+      <div id="fQuickActions" class="quick-actions-grid">
+        <button class="btn btn-gold btn-sm" onclick="fOpenWallet()">💰 My Wallet</button>
+        <button class="btn btn-warning btn-sm" onclick="fOpenTargets()">🎯 Targets</button>
+        <button class="btn btn-purple btn-sm" onclick="fOpenMarketing()">📢 Marketing</button>
+        <button class="btn btn-success btn-sm" onclick="fOpenTrainingVideos()">📚 Training</button>
+        <button class="btn btn-primary btn-sm" onclick="fOpenReports()">📊 Reports</button>
+        <button class="btn btn-cyan btn-sm" onclick="openTraining('Franchise')">📖 My Guide</button>
+        <button class="btn btn-cyan btn-sm" onclick="downloadMyData('Franchise')">📥 Download My Data</button>
+      </div>
+
+      <div style="text-align:center;margin-top:20px"><button class="btn btn-secondary" style="max-width:200px" onclick="fLogout()">Logout</button></div>
+    </div>
+
+    <!-- AGENCY AUTH -->
+    <div id="agencyAuth" style="display:none">
+      <div class="auth-card">
+        <h2>Placement Agency</h2>
+        <p>Login or register for bulk hiring</p>
+        <div class="tab-switch">
+          <button id="agTabLogin" class="active" onclick="agSwitch('login')">Login</button>
+          <button id="agTabReg" onclick="agSwitch('register')">Register</button>
+        </div>
+        <div id="agLoginForm">
+          <div class="form-group"><label>Mobile</label><input id="agLoginMobile" type="tel" maxlength="10"></div>
+          <div class="form-group"><label>Password</label><input id="agLoginPassword" type="password"></div>
+          <button class="btn btn-cyan" onclick="agDoLogin()">Login <span class="btn-arrow">→</span></button>
+          <div id="agLoginMsg" class="message"></div>
+        </div>
+        <div id="agRegForm" style="display:none">
+          <div class="form-group"><label>Agency / Company Name *</label><input id="agRegCompany" type="text"></div>
+          <div class="form-group"><label>Contact Person</label><input id="agRegContact" type="text"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Mobile *</label><input id="agRegMobile" type="tel" maxlength="10"></div>
+            <div class="form-group"><label>Email *</label><input id="agRegEmail" type="email"></div>
+          </div>
+          <div class="form-group"><label>Password * (min 6)</label><input id="agRegPassword" type="password"></div>
+          <div class="form-row">
+            <div class="form-group"><label>City</label><input id="agRegCity" type="text"></div>
+            <div class="form-group"><label>GST Number</label><input id="agRegGST" type="text"></div>
+          </div>
+          <div class="captcha-box">
+            <div class="captcha-question" id="agRegCaptchaQ">Loading...</div>
+            <input id="agRegCaptchaA" type="text" placeholder="Answer" style="max-width:100px">
+            <button type="button" onclick="refreshCaptcha('ag')" class="captcha-refresh-btn">🔄</button>
+          </div>
+          <button class="btn btn-success" onclick="agDoRegister()">Create Agency Account <span class="btn-arrow">→</span></button>
+          <div id="agRegMsg" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENCY DASHBOARD -->
+    <div id="agencyDash" style="display:none">
+      <div class="welcome-box">
+        <div class="avatar" id="agAvatar" onclick="openPhotoUpload('Agency')">💼</div>
+        <div style="flex:1">
+          <h2 id="agWelcome">Welcome!</h2>
+          <p>Placement Agency Dashboard</p>
+        </div>
+        <div class="coins-mini" id="agCoinsMini">🪙 100</div>
+      </div>
+      <div id="agEmailVerifyBanner" style="margin-bottom:15px"></div>
+
+      <div class="section-title">Our Services <span class="toggle-icon" onclick="toggleSection('agServices', event)">▼</span></div>
+      <div class="segment-grid" id="agServices">
+        <div class="segment-card" onclick="agOpenBulkApply()"><div class="segment-icon">📦</div><h3>Bulk Hiring Request</h3><p>10-100 candidates</p></div>
+        <div class="segment-card" onclick="agOpenMyApplications()"><div class="segment-icon">📋</div><h3>My Applications</h3><p>Track status</p></div>
+        <div class="segment-card" onclick="agOpenPlans()"><div class="segment-icon">💎</div><h3>Plans &amp; Pricing</h3><p>Upgrade your plan</p></div>
+      </div>
+
+      <div class="section-title">Quick Actions <span class="toggle-icon" onclick="toggleSection('agQuickActions', event)">▼</span></div>
+      <div id="agQuickActions" class="quick-actions-grid">
+        <button class="btn btn-gold btn-sm" onclick="agOpenWallet()">💰 Wallet</button>
+        <button class="btn btn-cyan btn-sm" onclick="agOpenBulkApply()">📦 New Bulk Request</button>
+        <button class="btn btn-purple btn-sm" onclick="agOpenPlans()">💎 Plans</button>
+        <button class="btn btn-purple btn-sm" onclick="openTraining('Agency')">📖 My Guide</button>
+        <button class="btn btn-cyan btn-sm" onclick="downloadMyData('Agency')">📥 Download My Data</button>
+      </div>
+
+      <div class="section-title">My Bulk Applications <span class="toggle-icon" onclick="toggleSection('agAppsList', event)">▼</span></div>
+      <div id="agAppsList" class="apps-list"><div class="loading">Loading...</div></div>
+
+      <div style="text-align:center;margin-top:20px"><button class="btn btn-secondary" style="max-width:200px" onclick="agLogout()">Logout</button></div>
+    </div>
+
+    <!-- ADMIN AUTH -->
+    <div id="adminAuth" style="display:none">
+      <div class="auth-card">
+        <h2>🔐 Admin Access</h2>
+        <p style="font-size:12px">Authorized personnel only</p>
+        <div id="adminLoginStep1">
+          <div class="form-group"><label>Username</label><input id="aLoginUser" type="text" placeholder="Enter username"></div>
+          <div class="form-group"><label>Password</label><input id="aLoginPass" type="password" placeholder="Enter password" onkeypress="if(event.key==='Enter')aDoLogin()"></div>
+          <button class="btn btn-red" onclick="aDoLogin()">Login <span class="btn-arrow">→</span></button>
+          <div id="aLoginMsg" class="message"></div>
+        </div>
+        <div id="adminLoginStep2" style="display:none">
+          <div class="info-banner">🔒 2FA: OTP sent to your email</div>
+          <div class="form-group"><label>6-digit OTP</label><input id="a2FAOTP" type="text" maxlength="6" placeholder="123456" style="font-size:20px;letter-spacing:8px;text-align:center;font-weight:900"></div>
+          <button class="btn btn-success" onclick="aVerify2FA()">✅ Verify &amp; Login</button>
+          <button class="btn btn-secondary" style="margin-top:8px" onclick="aBackToLogin()">← Back</button>
+          <div id="a2FAMsg" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDash" style="display:none">
+      <div id="adminHomeView">
+        <div class="admin-header">
+          <h2>👑 Admin Control Panel</h2>
+          <p id="aRoleBanner">SuperAdmin Access</p>
+        </div>
+
+        <div id="aChartsSection"></div>
+
+        <div class="info-banner">📈 Quick Stats</div>
+        <div id="aQuickStats" class="stats-grid"><div class="loading">Loading...</div></div>
+
+        <div class="info-banner">🗂️ Select a Section (62 Options)</div>
+
+        <div class="admin-grid">
+          <div class="admin-card" onclick="aOpenTab('stats')"><span class="admin-card-icon">📊</span><div class="admin-card-title">Statistics</div><div class="admin-card-sub">Total users, apps, payments</div></div>
+          <div class="admin-card" onclick="aOpenTab('twoFA')"><span class="admin-card-icon">🔒</span><div class="admin-card-title">2FA Setup</div><div class="admin-card-sub">Enable/disable 2FA</div></div>
+          <div class="admin-card" onclick="aOpenTab('legalContent')"><span class="admin-card-icon">⚖️</span><div class="admin-card-title">Legal Content</div><div class="admin-card-sub">Privacy/T&amp;C/Refund edit</div></div>
+          <div class="admin-card" onclick="aOpenTab('consolidated')"><span class="admin-card-icon">📋</span><div class="admin-card-title">Consolidated Dashboard</div><div class="admin-card-sub">Branch stats</div></div>
+          <div class="admin-card" onclick="aOpenTab('leaderboard')"><span class="admin-card-icon">🏆</span><div class="admin-card-title">Leaderboard</div><div class="admin-card-sub">Top performers</div></div>
+          <div class="admin-card" onclick="aOpenTab('incomeReport')"><span class="admin-card-icon">💰</span><div class="admin-card-title">Income Report</div><div class="admin-card-sub">Revenue report</div></div>
+          <div class="admin-card" onclick="aOpenTab('incomeByPeriod')"><span class="admin-card-icon">📈</span><div class="admin-card-title">Total Income</div><div class="admin-card-sub">Daily/Weekly/Monthly</div></div>
+          <div class="admin-card" onclick="aOpenTab('reportGenerator')"><span class="admin-card-icon">📄</span><div class="admin-card-title">Report Generator</div><div class="admin-card-sub">Custom reports</div></div>
+          <div class="admin-card" onclick="aOpenTab('payments')"><span class="admin-card-icon">✅</span><div class="admin-card-title">Payment Verification</div><div class="admin-card-sub">Approve/reject</div></div>
+          <div class="admin-card" onclick="aOpenTab('withdrawals')"><span class="admin-card-icon">💸</span><div class="admin-card-title">Withdrawals</div><div class="admin-card-sub">Coin withdrawal</div></div>
+          <div class="admin-card" onclick="aOpenTab('coinWallets')"><span class="admin-card-icon">🪙</span><div class="admin-card-title">Coin Wallets</div><div class="admin-card-sub">All wallets view</div></div>
+          <div class="admin-card" onclick="aOpenTab('invoices')"><span class="admin-card-icon">📑</span><div class="admin-card-title">Invoices</div><div class="admin-card-sub">Client invoices</div></div>
+          <div class="admin-card" onclick="aOpenTab('franchiseRevenue')"><span class="admin-card-icon">💵</span><div class="admin-card-title">Franchise Revenue</div><div class="admin-card-sub">Franchise earnings</div></div>
+          <div class="admin-card" onclick="aOpenTab('searchUser')"><span class="admin-card-icon">🔍</span><div class="admin-card-title">Search User</div><div class="admin-card-sub">ID/Mobile search</div></div>
+          <div class="admin-card" onclick="aOpenTab('globalSearch')"><span class="admin-card-icon">🔎</span><div class="admin-card-title">Global Search</div><div class="admin-card-sub">All sheets search</div></div>
+          <div class="admin-card" onclick="aOpenTab('agencies')"><span class="admin-card-icon">💼</span><div class="admin-card-title">Placement Agencies</div><div class="admin-card-sub">Agency list</div></div>
+          <div class="admin-card" onclick="aOpenTab('deleteUser')"><span class="admin-card-icon">🗑️</span><div class="admin-card-title">Delete User</div><div class="admin-card-sub">Single / All Reset</div></div>
+          <div class="admin-card" onclick="aOpenTab('loginAttempts')"><span class="admin-card-icon">🔐</span><div class="admin-card-title">Login Attempts</div><div class="admin-card-sub">Login history</div></div>
+          <div class="admin-card" onclick="aOpenTab('companies')"><span class="admin-card-icon">🏢</span><div class="admin-card-title">Company DB</div><div class="admin-card-sub">Company management</div></div>
+          <div class="admin-card" onclick="aOpenTab('companyRequests')"><span class="admin-card-icon">📩</span><div class="admin-card-title">Company Requests</div><div class="admin-card-sub">Candidate requests</div></div>
+          <div class="admin-card" onclick="aOpenTab('interviewScheduler')"><span class="admin-card-icon">📅</span><div class="admin-card-title">Interview Scheduler</div><div class="admin-card-sub">Schedule interviews</div></div>
+          <div class="admin-card" onclick="aOpenTab('candidateApps')"><span class="admin-card-icon">👤</span><div class="admin-card-title">Candidate Apps</div><div class="admin-card-sub">Candidate applications</div></div>
+          <div class="admin-card" onclick="aOpenTab('clientApps')"><span class="admin-card-icon">🏢</span><div class="admin-card-title">Client Apps</div><div class="admin-card-sub">Client applications</div></div>
+          <div class="admin-card" onclick="aOpenTab('brandingApps')"><span class="admin-card-icon">🎨</span><div class="admin-card-title">Branding Apps</div><div class="admin-card-sub">Branding requests</div></div>
+          <div class="admin-card" onclick="aOpenTab('loanApps')"><span class="admin-card-icon">💰</span><div class="admin-card-title">Loan Apps</div><div class="admin-card-sub">Business loan requests</div></div>
+          <div class="admin-card" onclick="aOpenTab('loanTrackers')"><span class="admin-card-icon">📊</span><div class="admin-card-title">Loan Trackers</div><div class="admin-card-sub">Loan stage tracking</div></div>
+          <div class="admin-card" onclick="aOpenTab('alertTriggers')"><span class="admin-card-icon">⚡</span><div class="admin-card-title">Alert Triggers</div><div class="admin-card-sub">Client alert matches</div></div>
+          <div class="admin-card" onclick="aOpenTab('offerLetters')"><span class="admin-card-icon">📄</span><div class="admin-card-title">Offer Letters</div><div class="admin-card-sub">Generate offers</div></div>
+          <div class="admin-card" onclick="aOpenTab('joiningLetters')"><span class="admin-card-icon">📝</span><div class="admin-card-title">Joining Letters</div><div class="admin-card-sub">WFH joining letters</div></div>
+          <div class="admin-card" onclick="aOpenTab('certificates')"><span class="admin-card-icon">🏆</span><div class="admin-card-title">Certificates</div><div class="admin-card-sub">Generate certificates</div></div>
+          <div class="admin-card" onclick="aOpenTab('wfhTasks')"><span class="admin-card-icon">🏠</span><div class="admin-card-title">WFH Tasks</div><div class="admin-card-sub">Assign WFH tasks</div></div>
+          <div class="admin-card" onclick="aOpenTab('internshipTasks')"><span class="admin-card-icon">🎓</span><div class="admin-card-title">Internship Tasks</div><div class="admin-card-sub">Projects + certificate</div></div>
+          <div class="admin-card" onclick="aOpenTab('abroadTracker')"><span class="admin-card-icon">✈️</span><div class="admin-card-title">Abroad Tracker</div><div class="admin-card-sub">Visa tracking</div></div>
+          <div class="admin-card" onclick="aOpenTab('skillTests')"><span class="admin-card-icon">📊</span><div class="admin-card-title">Skill Tests</div><div class="admin-card-sub">Test create/manage</div></div>
+          <div class="admin-card" onclick="aOpenTab('skillResults')"><span class="admin-card-icon">🏅</span><div class="admin-card-title">Skill Test Results</div><div class="admin-card-sub">Results view</div></div>
+          <div class="admin-card" onclick="aOpenTab('coursesManager')"><span class="admin-card-icon">📚</span><div class="admin-card-title">Training Courses</div><div class="admin-card-sub">Courses CRUD</div></div>
+          <div class="admin-card" onclick="aOpenTab('internshipManager')"><span class="admin-card-icon">🎓</span><div class="admin-card-title">Internship Manager</div><div class="admin-card-sub">Internship plans</div></div>
+          <div class="admin-card" onclick="aOpenTab('branches')"><span class="admin-card-icon">🏪</span><div class="admin-card-title">Branch Management</div><div class="admin-card-sub">Branches CRUD</div></div>
+          <div class="admin-card" onclick="aOpenTab('territoryManager')"><span class="admin-card-icon">🗺️</span><div class="admin-card-title">Territory Manager</div><div class="admin-card-sub">Territories</div></div>
+          <div class="admin-card" onclick="aOpenTab('subFranchises')"><span class="admin-card-icon">🌐</span><div class="admin-card-title">Sub-Franchises</div><div class="admin-card-sub">Sub-franchise view</div></div>
+          <div class="admin-card" onclick="aOpenTab('franchiseCommissions')"><span class="admin-card-icon">💵</span><div class="admin-card-title">Franchise Commissions</div><div class="admin-card-sub">Commission tracking</div></div>
+          <div class="admin-card" onclick="aOpenTab('feePlans')"><span class="admin-card-icon">💳</span><div class="admin-card-title">Fee Plans Manager</div><div class="admin-card-sub">Fee plans CRUD</div></div>
+          <div class="admin-card" onclick="aOpenTab('masterData')"><span class="admin-card-icon">📋</span><div class="admin-card-title">Master Data</div><div class="admin-card-sub">Dropdown options</div></div>
+          <div class="admin-card" onclick="aOpenTab('waApi')"><span class="admin-card-icon">📱</span><div class="admin-card-title">WhatsApp API</div><div class="admin-card-sub">WA credentials</div></div>
+          <div class="admin-card" onclick="aOpenTab('settings')"><span class="admin-card-icon">⚙️</span><div class="admin-card-title">Settings</div><div class="admin-card-sub">Global settings</div></div>
+          <div class="admin-card" onclick="aOpenTab('revenueSettings')"><span class="admin-card-icon">💵</span><div class="admin-card-title">Revenue Settings</div><div class="admin-card-sub">Fees &amp; Pricing</div></div>
+          <div class="admin-card" onclick="aOpenTab('advanced')"><span class="admin-card-icon">🔧</span><div class="admin-card-title">Advanced Control</div><div class="admin-card-sub">Advanced settings</div></div>
+          <div class="admin-card" onclick="aOpenTab('announcements')"><span class="admin-card-icon">📢</span><div class="admin-card-title">Announcements</div><div class="admin-card-sub">Create/Delete</div></div>
+          <div class="admin-card" onclick="aOpenTab('reviews')"><span class="admin-card-icon">⭐</span><div class="admin-card-title">Reviews &amp; Ratings</div><div class="admin-card-sub">Published/hidden</div></div>
+          <div class="admin-card" onclick="aOpenTab('coupons')"><span class="admin-card-icon">🎁</span><div class="admin-card-title">Coupons</div><div class="admin-card-sub">Create/toggle</div></div>
+          <div class="admin-card" onclick="aOpenTab('waTemplates')"><span class="admin-card-icon">💬</span><div class="admin-card-title">WA Templates</div><div class="admin-card-sub">Templates CRUD</div></div>
+          <div class="admin-card" onclick="aOpenTab('chatbotLogs')"><span class="admin-card-icon">🤖</span><div class="admin-card-title">Chatbot Logs</div><div class="admin-card-sub">Conversation logs</div></div>
+          <div class="admin-card" onclick="aOpenTab('waSender')"><span class="admin-card-icon">📤</span><div class="admin-card-title">WhatsApp Sender</div><div class="admin-card-sub">Send messages</div></div>
+          <div class="admin-card" onclick="aOpenTab('broadcast')"><span class="admin-card-icon">📢</span><div class="admin-card-title">Broadcast</div><div class="admin-card-sub">Mass messages</div></div>
+          <div class="admin-card" onclick="aOpenTab('premiumListings')"><span class="admin-card-icon">⭐</span><div class="admin-card-title">Premium Listings</div><div class="admin-card-sub">Premium subs view</div></div>
+          <div class="admin-card" onclick="aOpenTab('resumeAccess')"><span class="admin-card-icon">📄</span><div class="admin-card-title">Resume Access</div><div class="admin-card-sub">Client resume subs</div></div>
+          <div class="admin-card" onclick="aOpenTab('jobAlerts')"><span class="admin-card-icon">🔔</span><div class="admin-card-title">Job Alerts</div><div class="admin-card-sub">Job alerts view</div></div>
+          <div class="admin-card" onclick="aOpenTab('franchiseTargets')"><span class="admin-card-icon">🎯</span><div class="admin-card-title">Franchise Targets</div><div class="admin-card-sub">Targets view</div></div>
+          <div class="admin-card" onclick="aOpenTab('subscriptions')"><span class="admin-card-icon">💳</span><div class="admin-card-title">Subscriptions</div><div class="admin-card-sub">Client subs</div></div>
+          <div class="admin-card" onclick="aOpenTab('videoApproval')"><span class="admin-card-icon">🎥</span><div class="admin-card-title">Video Approval</div><div class="admin-card-sub">Approve/reject videos</div></div>
+          <div class="admin-card" onclick="aOpenTab('segmentContent')"><span class="admin-card-icon">📝</span><div class="admin-card-title">Segment Content</div><div class="admin-card-sub">WFH/Training/Abroad/Branding/Loan</div></div>
+          <div class="admin-card" onclick="aOpenTab('applyPosts')"><span class="admin-card-icon">📌</span><div class="admin-card-title">Apply Posts</div><div class="admin-card-sub">Posts CRUD</div></div>
+          <div class="admin-card" onclick="aOpenTab('dataMgmt')"><span class="admin-card-icon">💾</span><div class="admin-card-title">Data Management</div><div class="admin-card-sub">Backup + Export</div></div>
+          <div class="admin-card" onclick="aOpenTab('referrals')"><span class="admin-card-icon">🎁</span><div class="admin-card-title">Referrals</div><div class="admin-card-sub">Referral tracking</div></div>
+          <div class="admin-card" onclick="aOpenTab('coinAdjust')"><span class="admin-card-icon">🪙</span><div class="admin-card-title">Adjust Coins</div><div class="admin-card-sub">Manual coin adjust</div></div>
+          <div class="admin-card" onclick="aOpenTab('emailVerifications')"><span class="admin-card-icon">📧</span><div class="admin-card-title">Email Verifications</div><div class="admin-card-sub">Pending verifications</div></div>
+          <div class="admin-card" onclick="aOpenTab('testData')"><span class="admin-card-icon">🧪</span><div class="admin-card-title">Test Data</div><div class="admin-card-sub">Add/Delete test data</div></div>
+          <div class="admin-card" onclick="aOpenTab('dataViewer')"><span class="admin-card-icon">👁️</span><div class="admin-card-title">Data Viewer</div><div class="admin-card-sub">Raw data view</div></div>
+        </div>
+
+        <div style="text-align:center;margin:20px 0">
+          <button class="btn btn-secondary" style="max-width:200px" onclick="aLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div id="adminTabView" style="display:none">
+        <button class="admin-back" onclick="aCloseTab()">← Back to Dashboard</button>
+        <div class="admin-content-title" id="adminContentTitle">Loading...</div>
+        <div id="adminContentBody"><div class="loading">Loading...</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modals -->
+  <div id="applyModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Apply</h3>
+        <button class="modal-close" onclick="closeApplyModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>❓ Help &amp; Support</h3>
+        <button class="modal-close" onclick="closeHelp()">✕</button>
+      </div>
+      <div class="modal-body" id="helpBody"></div>
+    </div>
+  </div>
+
+  <div id="forgotPasswordModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔑 Password Reset</h3>
+        <button class="modal-close" onclick="closeForgotPassword()">✕</button>
+      </div>
+      <div class="modal-body" id="forgotPasswordBody"></div>
+    </div>
+  </div>
+
+  <div id="changePasswordModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔑 Change Password</h3>
+        <button class="modal-close" onclick="closeChangePassword()">✕</button>
+      </div>
+      <div class="modal-body" id="changePasswordBody"></div>
+    </div>
+  </div>
+
+  <div id="legalModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="legalModalTitle">Legal</h3>
+        <button class="modal-close" onclick="closeLegalModal()">✕</button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <div id="emailVerifyModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📧 Verify Email</h3>
+        <button class="modal-close" onclick="closeEmailVerifyModal()">✕</button>
+      </div>
+      <div class="modal-body" id="emailVerifyBody"></div>
+    </div>
+  </div>
+
+  <!-- Legal Footer -->
+  <footer class="legal-footer">
+    <div>
+      <a onclick="openLegal('privacy_policy')">Privacy Policy</a> •
+      <a onclick="openLegal('terms_conditions')">Terms &amp; Conditions</a> •
+      <a onclick="openLegal('refund_policy')">Refund Policy</a> •
+      <a onclick="openHelp()">Contact Support</a>
+    </div>
+    <div class="legal-bottom">© <span id="footerYear"></span> Zeebrev Solution Pvt Ltd. All rights reserved. | Ahmedabad, Gujarat</div>
+  </footer>
+
+  <!-- Cookie Banner -->
+  <div class="cookie-banner" id="cookieBanner">
+    🍪 Hum cookies use karte hain better experience ke liye.
+    <a href="#" onclick="openLegal('privacy_policy');return false">Privacy Policy</a> •
+    <a href="#" onclick="openLegal('terms_conditions');return false">T&amp;C</a>
+    <button onclick="acceptCookies()">Accept</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
